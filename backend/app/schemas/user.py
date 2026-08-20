@@ -35,7 +35,7 @@ class Token(BaseModel):
 
 class UserRead(UserBase):
     id: int
-    is_active: bool
+    is_active: bool | None = True
     role: str | None = "coach"
     team_id: int | None = None
 

@@ -16,7 +16,7 @@ export const AuthProvider = ({ children }) => {
         // Restore avatar from local extra profile data if missing
         if (!parsedUser.avatarUrl) {
           try {
-            const extra = JSON.parse(localStorage.getItem("volleyreel_profile_extra") || "{}");
+            const extra = JSON.parse(localStorage.getItem(`volleyreel_profile_extra_${parsedUser.email}`) || "{}");
             if (extra && extra.avatarUrl) {
               parsedUser.avatarUrl = extra.avatarUrl;
               // Save it back to the user object so it persists
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
     // Try to restore avatar from local extra profile data if backend didn't provide one
     if (!finalUserData.avatarUrl) {
       try {
-        const extra = JSON.parse(localStorage.getItem("volleyreel_profile_extra") || "{}");
+        const extra = JSON.parse(localStorage.getItem(`volleyreel_profile_extra_${finalUserData.email}`) || "{}");
         if (extra && extra.avatarUrl) {
           finalUserData.avatarUrl = extra.avatarUrl;
         }

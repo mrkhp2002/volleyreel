@@ -19,13 +19,6 @@ class PlayerBase(BaseModel):
     status: str | None = "Active"
     photo_url: str | None = None
 
-    @field_validator('name')
-    @classmethod
-    def check_name_not_empty(cls, v: str):
-        if not v or not v.strip():
-            raise ValueError("Player name cannot be empty or just whitespace")
-        return v
-
 
 class PlayerCreate(PlayerBase):
     team_id: int

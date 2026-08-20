@@ -104,8 +104,17 @@ function TrophyIcon() {
 }
 
 export default function ProfilePage() {
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, loading: authLoading } = useAuth();
   const avatarInputRef = useRef(null);
+
+  // Show loading state while auth is initializing
+  if (authLoading) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", color: "#94a3b8", fontSize: "1rem" }}>
+        Loading profile...
+      </div>
+    );
+  }
 
   // Normalize role
   const rawRole = (user?.role || "coach").toLowerCase();
@@ -146,7 +155,7 @@ export default function ProfilePage() {
 
   // Additional profile states persisted in localStorage
   const [profileData, setProfileData] = useState(() => {
-    const saved = localStorage.getItem("volleyreel_profile_extra");
+    const saved = localStorage.getItem(`volleyreel_profile_extra_${user?.email || 'default'}`);
     const userTeam = user?.team_name || user?.teamName || "";
     const defaultData = {
       phone: "",
@@ -187,9 +196,9 @@ export default function ProfilePage() {
   // Sync profile extra data to local storage
   useEffect(() => {
     try {
-      localStorage.setItem("volleyreel_profile_extra", JSON.stringify(profileData));
+      localStorage.setItem(`volleyreel_profile_extra_${user?.email || 'default'}`, JSON.stringify(profileData));
     } catch (e) {
-      console.warn("Failed to save profile data (quota exceeded):", e);
+      console.warn("Failed to save profile extra data:", e);
     }
   }, [profileData]);
 

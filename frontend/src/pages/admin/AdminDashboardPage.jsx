@@ -200,8 +200,8 @@ export default function AdminDashboardPage() {
             return {
               id: `JOB-${m.match_id}`,
               uploadedBy: `${homeName} vs ${awayName}`,
-              filename: m.video_url ? m.video_url.split("/").pop() : `match_${m.match_id}_full.mp4`,
-              uploadTimestamp: m.created_at ? new Date(m.created_at).toLocaleDateString() : "2026-08-15",
+              filename: m.video_url ? m.video_url.replace(/\\/g, '/').split("/").pop() : `match_${m.match_id}_full.mp4`,
+              date: m.created_at ? new Date(m.created_at).toLocaleDateString() : "2026-08-15",
               status: m.status === "complete" ? "Completed" : m.status === "processing" ? "Processing" : "Pending",
               diagnostics: m.highlight_url ? "Highlight reel compiled successfully" : "Video track ingested",
               error: m.status === "failed" ? "Processing error in AI engine" : ""
@@ -214,10 +214,11 @@ export default function AdminDashboardPage() {
             .filter(m => !m.highlight_url || m.status === "processing")
             .map(m => ({
               id: `MOD-${m.match_id}`,
-              matchTitle: `Match #${m.match_id} (${teamsMap[m.home_team_id]?.name || "Home"} vs ${teamsMap[m.away_team_id]?.name || "Away"})`,
+              title: `Match #${m.match_id} (${teamsMap[m.home_team_id]?.name || "Home"} vs ${teamsMap[m.away_team_id]?.name || "Away"})`,
               uploadedBy: "Coach Administrator",
-              uploadDate: m.created_at ? new Date(m.created_at).toLocaleDateString() : "Aug 16, 2026",
-              reason: m.status === "processing" ? "AI tracking pipeline in progress" : "Video clip quality check required"
+              date: m.created_at ? new Date(m.created_at).toLocaleDateString() : "Aug 16, 2026",
+              reason: m.status === "processing" ? "AI tracking pipeline in progress" : "Video clip quality check required",
+              flags: m.status === "processing" ? 1 : 2
             }));
           setFlaggedItems(flagged);
         }

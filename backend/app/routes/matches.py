@@ -100,6 +100,25 @@ def delete_match(match_id: int, db: Session = Depends(get_db), current_user=Depe
     match = db.query(Match).filter(Match.match_id == match_id).first()
     if not match:
         raise HTTPException(status_code=404, detail="Match not found")
+        
+    # Delete associated video file
+    if match.video_url:
+        clean_path = match.video_url.strip('\'"')
+        if os.path.isfile(clean_path):
+            try:
+                os.remove(clean_path)
+            except Exception as e:
+                print(f"Error removing video file {clean_path}: {e}")
+                
+    # Delete associated highlight reel
+    if hasattr(match, "highlight_url") and match.highlight_url:
+        clean_highlight = match.highlight_url.strip('\'"')
+        if os.path.isfile(clean_highlight):
+            try:
+                os.remove(clean_highlight)
+            except Exception as e:
+                print(f"Error removing highlight file {clean_highlight}: {e}")
+
     db.delete(match)
     db.commit()
 

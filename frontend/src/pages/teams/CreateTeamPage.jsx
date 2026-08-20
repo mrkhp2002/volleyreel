@@ -6,13 +6,9 @@ import { PlusIcon } from "../../components/common/TableActionIcons";
 import "../../styles/management.css";
 
 const DIVISION_OPTIONS = [
-  { value: "Premier", label: "Premier Division" },
-  { value: "Super League", label: "Super League" },
+  { value: "Premier", label: "Premier" },
   { value: "Division 1", label: "Division 1" },
-  { value: "Division 2", label: "Division 2" },
-  { value: "University Division", label: "University Division" },
-  { value: "National Championship", label: "National Championship" },
-  { value: "Open Division", label: "Open Division" }
+  { value: "Division 2", label: "Division 2" }
 ];
 
 const CATEGORY_OPTIONS = [

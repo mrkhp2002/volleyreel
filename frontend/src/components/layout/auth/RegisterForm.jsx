@@ -173,8 +173,8 @@ export default function RegisterForm() {
             joinedDate: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
             lastActive: "Active Now"
           };
-          localStorage.setItem("volleyreel_profile_extra", JSON.stringify(profileExtra));
-          navigate("/profile");
+          localStorage.setItem(`volleyreel_profile_extra_${form.email}`, JSON.stringify(profileExtra));
+          navigate("/dashboard");
         } else if (userRole === "admin") {
           navigate("/admin/dashboard");
         } else {
@@ -184,10 +184,17 @@ export default function RegisterForm() {
         navigate("/login");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-          "Unable to create account right now. Please try again."
-      );
+      console.error("Registration error:", err);
+      const detail = err.response?.data?.detail;
+      let errorMsg = "Unable to create account right now. Please try again.";
+      if (typeof detail === "string") {
+        errorMsg = detail;
+      } else if (Array.isArray(detail)) {
+        errorMsg = detail.map((d) => d.msg || JSON.stringify(d)).join(", ");
+      } else if (detail && typeof detail === "object") {
+        errorMsg = detail.msg || JSON.stringify(detail);
+      }
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }
