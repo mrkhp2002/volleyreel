@@ -4,8 +4,8 @@ from datetime import datetime
 
 class MatchBase(BaseModel):
     tournament_id: int
-    home_team_id: int
-    away_team_id: int
+    home_team_id: int | None = None
+    away_team_id: int | None = None
     home_score: int | None = None
     away_score: int | None = None
     video_url: str | None = None
@@ -33,8 +33,8 @@ class MatchUpdate(BaseModel):
 class MatchRead(BaseModel):
     match_id: int
     tournament_id: int
-    home_team_id: int
-    away_team_id: int
+    home_team_id: int | None = None
+    away_team_id: int | None = None
     home_score: int | None = None
     away_score: int | None = None
     video_url: str | None = None

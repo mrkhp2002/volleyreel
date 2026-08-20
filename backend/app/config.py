@@ -9,8 +9,8 @@ class Settings(BaseSettings):
     # database_url: str = "sqlite:///./volleyreel.db"
     database_url: str = "postgresql://postgres:22903147@localhost:5432/volleyreel_db"
 
-    # 64-char hex; override via SECRET_KEY env var in production
-    secret_key: str = secrets.token_hex(32)
+    # Use a static default for development; override via SECRET_KEY env var in production
+    secret_key: str = "change-this-super-secret-key-in-production"
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 10080  # 60
 
