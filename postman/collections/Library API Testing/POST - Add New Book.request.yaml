@@ -1,0 +1,21 @@
+$kind: http-request
+url: "\t{{baseUrl}}/Books"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": 101,\r
+
+    \  \"title\": \"Software Testing Fundamentals\",\r
+
+    \  \"description\": \"A practical guide to software testing\",\r
+
+    \  \"pageCount\": 250,\r
+
+    \  \"excerpt\": \"Introduction to software quality assurance\",\r
+
+    \  \"publishDate\": \"2026-11-01T00:00:00Z\"\r
+
+    }"
+order: 3000

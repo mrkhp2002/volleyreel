@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/Books/101"
+method: DELETE
+order: 5000
